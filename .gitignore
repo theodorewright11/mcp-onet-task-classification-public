@@ -1,0 +1,37 @@
+# Environment / secrets
+.env
+
+# Local tooling config
+.claude/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Batch API intermediate state (session-specific, not needed for reproducibility)
+data/batch/
+
+# Large result deliverables are hosted on HuggingFace, not committed here.
+# See data/mcp/results/README.md
+data/mcp/results/mcp_results_*.csv
+data/mcp/results/task_results_*.csv
+
+# Paper-figure working dir: only the committed paper_charts/ ships
+/scripts/paper_figures_work/*
+!/scripts/paper_figures_work/paper_charts/

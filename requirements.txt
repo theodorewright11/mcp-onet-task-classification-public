@@ -1,0 +1,24 @@
+# MCP → O*NET task classification — Python dependencies
+# Python 3.11+ recommended. Pins reflect the versions used to produce the
+# published dataset; newer patch versions are generally fine.
+
+# --- Core pipeline (scraper, data prep, classification) ---
+openai==2.20.0            # GPT-4.1 classification (sync + Batch API)
+voyageai==0.3.7           # Voyage-4-large embeddings
+pandas==2.3.1
+numpy==2.3.2
+requests==2.32.5          # mcp.so scraping
+beautifulsoup4==4.14.2    # HTML parsing (uses the stdlib html.parser)
+python-dotenv==1.2.1      # loads API keys from .env
+scikit-learn==1.8.0       # cosine similarity for DWA retrieval
+tqdm==4.67.1
+
+# --- Notebooks ---
+ipykernel==7.2.0
+jupyter==1.1.1
+
+# --- Paper figures (scripts/paper_figures_work/paper_charts/) ---
+# Only needed to regenerate the paper chart PNGs. kaleido is used for
+# static image export from Plotly.
+plotly>=5.20
+kaleido>=0.2.1
