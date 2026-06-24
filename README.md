@@ -4,6 +4,16 @@ A pipeline for classifying [MCP (Model Context Protocol)](https://modelcontextpr
 
 This repository accompanies the paper *"Mapping AI Exposure Across the U.S. Workforce: Evidence from Millions of AI Conversations"* (Wright, Schwarze, & Boyd, 2026) and contains the MCP classification pipeline and its inputs. The full result datasets are hosted on HuggingFace (see [Data & Deliverables](#data--deliverables)).
 
+## Links
+
+- Paper: TBA
+- Dashboard: https://ai-workforce-exposure-public.vercel.app/
+- Main paper and dashboard repository : https://github.com/theodorewright11/ai-workforce-exposure-public
+- Dataset construction repository : https://github.com/theodorewright11/ai-workforce-exposure-dataset-construction-public
+- Final datasets (HuggingFace): https://huggingface.co/datasets/theodorewright11/ai-workforce-exposure-datasets-public
+- MCP → O\*NET classification repository (this repo): https://github.com/theodorewright11/mcp-onet-task-classification-public
+- MPC datasets (HuggingFace): https://huggingface.co/datasets/theodorewright11/mcp-onet-task-classification-public
+
 ## What It Does
 
 MCP servers are plugin-like tools that give AI assistants access to external services, APIs, and data sources. This project asks: **which O\*NET occupational tasks could each MCP automate, and to what degree?**
