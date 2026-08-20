@@ -69,18 +69,31 @@ The `2026-02-18` files are the full/canonical dataset; the earlier `task_results
 
 ### Output Columns — `task_results_*.csv`
 
+Before aggregating, every individual rating of 1 is **dropped**, and the surviving raw
+2–5 ratings are **rescaled onto a 1–5 scale** (`(r - 2) / 3 * 4 + 1`, so raw 2 → 1.00,
+3 → 2.33, 4 → 3.67, 5 → 5.00). A (task, occupation) pair whose ratings were *all* 1s
+does not appear at all — which is why the 2026-02-18 file has 9,683 rows rather than
+the 11,567 pairs that received at least one rating.
+
 | Column | Description |
 |--------|-------------|
 | `task` | O\*NET task text |
 | `occupation` | Occupation title |
-| `n_ratings` | Number of MCPs that rated this task |
-| `mean_rating` | Average automation rating (1–5) |
-| `median_rating` | Median rating |
-| `max_rating` / `min_rating` | Max and min ratings |
-| `p25_rating` / `p75_rating` | 25th and 75th percentile ratings |
+| `n_ratings` | Number of MCPs whose rating survived the 1-drop (i.e. rated this task 2–5) |
+| `n_rating_1` … `n_rating_5` | How many MCPs gave this task each **raw** 1–5 rating, counted *before* the 1-drop. `n_rating_1` is the only place the discarded 1s are still visible; `n_rating_2 + … + n_rating_5 == n_ratings` |
+| `mean_rating` | Mean of the **5 highest rescaled ratings** for this task (all of them if fewer than 5) — not the mean over all raters |
+| `median_rating` | Median rescaled rating, over **all** surviving ratings |
+| `max_rating` / `min_rating` | Max and min rescaled rating, over all surviving ratings |
+| `p25_rating` / `p75_rating` | 25th and 75th percentile rescaled ratings, over all surviving ratings |
 | `mcp_titles` | `" \|\| "`-separated sorted list of MCP server titles that rated this task |
-| `top_mcps` | Highest-rating MCP titles for this task |
+| `top_mcps` | Up to 5 highest-rating MCP titles, each with its rating in parentheses. **These parentheticals are on the raw 2–5 scale**, since they are captured before the rescale — so they will not match `mean_rating`'s scale |
 | `top_mcp_urls` | mcp.so URLs for the `top_mcps` |
+
+Note that `mean_rating` is the only top-5 statistic — every other distributional column
+summarizes *all* surviving ratings. Because a task rated by thousands of MCPs is
+summarized by only its 5 best, `mean_rating` sits far above `median_rating` for
+widely-rated tasks and the two should not be read as competing averages. The intent is
+to measure the best available automation coverage for a task, not the average MCP's.
 
 ### Task Rating Scale
 
@@ -102,6 +115,8 @@ mcp-onet-task-classification-public/
 │   ├── mcp_scraper.py            # Scrapes mcp.so for new MCP servers
 │   ├── data_prep.ipynb           # Cleans raw scrape data + generates embeddings
 │   ├── llm_classification.ipynb  # LLM classification pipeline (sync + Batch API)
+│   ├── task_aggregation.py       # Canonical task-level aggregation, shared by all
+│   │                             #   three aggregation paths in the notebook
 │   └── paper_figures_work/
 │       └── paper_charts/         # Final paper figure PNGs + generation script
 │           ├── generate_paper_charts.py
@@ -184,6 +199,11 @@ Open `scripts/llm_classification.ipynb` and run the relevant pipeline section.
   - `task_results_YYYY-MM-DD.csv` — aggregated task-level statistics over all MCPs
 
 The latest-dated file is the current canonical dataset.
+
+Both pipelines — and the historical-snapshot backfill in the notebook's last
+section — aggregate through `scripts/task_aggregation.py`, so all three produce
+identical schemas and statistics. Change the aggregation there, never in a
+notebook cell.
 
 ### Batch API details
 
